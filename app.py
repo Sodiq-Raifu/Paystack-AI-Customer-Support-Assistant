@@ -3,20 +3,19 @@ import streamlit as st
 from llm import ask_question
 
 
-# --------------------------------------------------
-# 1. CONFIGURATION
-# --------------------------------------------------
+
+#  CONFIGURATION
+
 
 st.set_page_config(
     page_title="Paystack AI Assistant",
-    page_icon="💳",
+    page_icon=" ",
     layout="centered"
 )
 
 
-# --------------------------------------------------
-# 2. SESSION STATE
-# --------------------------------------------------
+
+#  SESSION STATE
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -25,13 +24,13 @@ if "pending_prompt" not in st.session_state:
     st.session_state.pending_prompt = None
 
 
-# --------------------------------------------------
-# 3. SIDEBAR
-# --------------------------------------------------
+
+#  SIDEBAR
+
 
 with st.sidebar:
 
-    st.title("💳 Paystack AI")
+    st.title("Paystack AI")
 
     st.markdown(
         "Your intelligent assistant for "
@@ -59,9 +58,9 @@ with st.sidebar:
     )
 
 
-# --------------------------------------------------
-# 4. MAIN CHAT INTERFACE
-# --------------------------------------------------
+
+#  MAIN CHAT INTERFACE
+
 
 st.title("Paystack AI Assistant")
 
@@ -71,9 +70,9 @@ st.caption(
 )
 
 
-# --------------------------------------------------
-# 5. SUGGESTED QUESTIONS
-# --------------------------------------------------
+
+#  SUGGESTED QUESTIONS
+
 
 st.markdown("**Suggested questions**")
 
@@ -108,9 +107,9 @@ for index, question in enumerate(suggestions):
 st.divider()
 
 
-# --------------------------------------------------
-# 6. DISPLAY CHAT HISTORY
-# --------------------------------------------------
+
+#  DISPLAY CHAT HISTORY
+
 
 for message in st.session_state.messages:
 
@@ -118,9 +117,9 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 
-# --------------------------------------------------
-# 7. PROCESS USER QUESTION
-# --------------------------------------------------
+
+#  PROCESS USER QUESTION
+
 
 prompt = st.chat_input("Ask me anything about Paystack...")
 

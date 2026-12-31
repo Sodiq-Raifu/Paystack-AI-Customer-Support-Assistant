@@ -20,9 +20,17 @@ load_dotenv(BASE_DIR / ".env", override=True)
 
 api_key = os.getenv("GOOGLE_API_KEY", "").strip()
 
+
+if not api_key:
+    try:
+        import streamlit as st
+        api_key = st.secrets["GOOGLE_API_KEY"].strip()
+    except Exception:
+        api_key = ""
+
 if not api_key:
     raise ValueError(
-        "GOOGLE_API_KEY not found. Check your .env file."
+        "GOOGLE_API_KEY not found. Check Streamlit Secrets or .env."
     )
 
 print("Gemini API key loaded successfully.")

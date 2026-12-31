@@ -1,12 +1,11 @@
 
 import streamlit as st
-import requests
+from llm import ask_question
+
 
 # --------------------------------------------------
 # 1. CONFIGURATION
 # --------------------------------------------------
-
-API_URL = "http://127.0.0.1:8000/ask"
 
 st.set_page_config(
     page_title="Paystack AI Assistant",
@@ -55,7 +54,9 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("Built with Python, Streamlit, FastAPI, FAISS and Gemini.")
+    st.caption(
+        "Built with Python, Streamlit, FAISS and Gemini."
+    )
 
 
 # --------------------------------------------------
@@ -130,7 +131,7 @@ if st.session_state.pending_prompt is not None:
 
 if prompt:
 
-    # Save and display the user's question
+    # Save and display user's question
 
     st.session_state.messages.append(
         {"role": "user", "content": prompt}
@@ -147,52 +148,10 @@ if prompt:
         with st.spinner("Searching Paystack documentation..."):
 
             try:
+                answer = ask_question(prompt)
 
-                response = requests.post(
-                    API_URL,
-                    json={"question": prompt},
-                    timeout=120
-                )
-
-                response.raise_for_status()
-
-                answer = response.json()["answer"]
-
-
-            except requests.exceptions.ConnectionError:
-
-                answer = (
-                    "Unable to connect to the Paystack AI server. "
-                    "Please make sure the FastAPI backend is running."
-                )
-
-
-            except requests.exceptions.Timeout:
-
-                answer = (
-                    "The request took too long. "
-                    "Please try again."
-                )
-
-
-            except requests.exceptions.HTTPError as e:
-
-                answer = (
-                    f"The API returned an error: {e.response.text}"
-                )
-
-
-            except (KeyError, ValueError):
-
-                answer = (
-                    "The API returned an unexpected response."
-                )
-
-
-            except requests.exceptions.RequestException as e:
-
-                answer = f"An unexpected connection error occurred: {e}"
-
+            except Exception as e:
+                answer = f"An error occurred: {e}"
 
         st.markdown(answer)
 
